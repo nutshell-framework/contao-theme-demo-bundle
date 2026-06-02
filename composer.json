@@ -1,0 +1,28 @@
+{
+  "name": "nutshell-framework/contao-theme-demo-bundle",
+  "type": "contao-bundle",
+  "description": "Demo-only Theme-Switcher-Overlay für Flow Contao Themes (SOLO, LASR, Nutshell). Wird per .env-Flag aktiviert und ist nicht Teil des ausgelieferten Themes.",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Erdmann & Freunde",
+      "homepage": "https://erdmann-freunde.de"
+    }
+  ],
+  "require": {
+    "php": "^8.1",
+    "contao/core-bundle": "^5.3",
+    "symfony/config": "^6.4 || ^7.0",
+    "symfony/dependency-injection": "^6.4 || ^7.0",
+    "symfony/http-kernel": "^6.4 || ^7.0",
+    "twig/twig": "^3.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "NutshellFramework\\ContaoThemeDemoBundle\\": "src/"
+    }
+  },
+  "extra": {
+    "contao-manager-plugin": "NutshellFramework\\ContaoThemeDemoBundle\\ContaoManager\\Plugin"
+  }
+}

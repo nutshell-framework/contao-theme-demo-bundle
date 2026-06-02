@@ -1,0 +1,12 @@
+services:
+    NutshellFramework\ContaoThemeDemoBundle\EventListener\ThemeSwitcherListener:
+        arguments:
+            $enabled: '%contao_theme_demo.enabled%'
+            $stylesheet: '%contao_theme_demo.stylesheet%'
+            $script: '%contao_theme_demo.script%'
+            $storageKey: '%contao_theme_demo.storage_key%'
+            $themes: '%contao_theme_demo.themes%'
+            $twig: '@twig'
+            $scopeMatcher: '@contao.routing.scope_matcher'
+        tags:
+            - { name: kernel.event_listener, event: kernel.response, priority: -256 }

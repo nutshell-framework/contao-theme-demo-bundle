@@ -1,0 +1,14 @@
+// *
+// * contao-theme-demo-bundle – SOLO Demo-Switcher
+// * --------------------------------------------------
+// *
+// * Eigenständiger Compile-Entry. Reines CSS (Custom Properties, color-mix),
+// * keine Theme-/nutshell-Abhängigkeit zur Build-Zeit – die genutzten
+// * Custom Properties (--color-brand, --base-* …) liefert zur Laufzeit die
+// * default.css des Themes, die auf der Demo immer geladen ist.
+// *
+// * Build: npm run build  ->  ../public/themes/solo/theme-switcher.css
+
+@import 'demo-fonts';
+@import 'theme-palettes';
+@import 'theme-switcher';

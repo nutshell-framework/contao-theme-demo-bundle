@@ -1,0 +1,14 @@
+{
+  "name": "contao-theme-demo-bundle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build der Demo-Switcher-Styles (pro Theme).",
+  "scripts": {
+    "build": "sass scss/solo/demo.scss public/themes/solo/theme-switcher.css --no-source-map --style=compressed",
+    "build:expanded": "sass scss/solo/demo.scss public/themes/solo/theme-switcher.css --no-source-map --style=expanded",
+    "watch": "sass --watch scss/solo/demo.scss:public/themes/solo/theme-switcher.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

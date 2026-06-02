@@ -1,0 +1,81 @@
+// *
+// * contao-theme-demo-bundle – SOLO Switcher-UI (Swatch-Dock)
+// * --------------------------------------------------
+//
+// Immer sichtbares Dock am unteren Rand. Jede Variante ist ein Swatch mit
+// den drei Theme-Farben; aktiv = Ring. Die Farben pro Swatch entstehen, weil
+// jeder Button sein eigenes [data-theme] trägt und damit die Paletten-Custom-
+// Properties aus _theme-palettes.scss erbt.
+
+.theme-switcher {
+  position: fixed;
+  z-index: 1004;
+  bottom: var(--base-spacing-unit-sm);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--base-spacing-unit-xs);
+  background: var(--theme-switcher-background);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-radius: 999px;
+  box-shadow: var(--base-box-shadow);
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: var(--base-spacing-unit-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+  }
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border: var(--base-border-width) solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-brand);
+  }
+}
+
+li.is-active .theme-picker {
+  border-color: var(--color-brand);
+  background: color-mix(in srgb, var(--color-brand), 85% transparent);
+}
+
+.theme-colors {
+  display: flex;
+  gap: 3px;
+}
+
+.theme-color {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+
+  &--text {
+    background-color: var(--color-text);
+  }
+
+  &--primary {
+    background-color: var(--color-brand);
+  }
+
+  &--secondary {
+    background-color: var(--color-brand-dark);
+  }
+}

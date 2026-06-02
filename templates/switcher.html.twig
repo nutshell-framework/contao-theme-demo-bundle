@@ -1,0 +1,18 @@
+<div class="theme-switcher js-themepicker">
+    <ul>
+        {% for theme in themes %}
+            <li>
+                <button class="theme-picker js-themepicker-themeselect" type="button"
+                        data-theme="{{ theme.key }}" title="{{ theme.label }}"
+                        aria-label="Theme: {{ theme.label }}" aria-pressed="false">
+                    <span class="theme-colors">
+                        <span class="theme-color theme-color--text"></span>
+                        <span class="theme-color theme-color--primary"></span>
+                        <span class="theme-color theme-color--secondary"></span>
+                    </span>
+                </button>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+<script src="{{ script }}"></script>

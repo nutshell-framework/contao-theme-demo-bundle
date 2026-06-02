@@ -1,0 +1,66 @@
+// *
+// * contao-theme-demo-bundle – SOLO Farbvarianten
+// * --------------------------------------------------
+// *
+// * Die [data-theme]-Paletten der Demo. „Original" ist bewusst KEIN Block:
+// * der Swatch trägt data-theme="" und der Switcher entfernt das Attribut,
+// * sodass das :root des Themes (default.css) greift.
+
+:root {
+  // TRUMPS/THEME_SWITCHER
+  --theme-switcher-button-border-radius: 0 0 0.25rem 0.25rem;
+  --theme-switcher-button-background: var(--color-brand);
+  --theme-switcher-button-color: var(--color-text-inverted);
+  --theme-switcher-background: var(--base-overlay-background);
+  --theme-switcher-background-2: var(--base-overlay-background-2);
+}
+
+// „Original" ist bewusst KEIN eigener [data-theme]-Block: der entsprechende
+// Swatch trägt data-theme="" und der Switcher entfernt das Attribut beim Klick,
+// sodass das :root des Themes (default.css) wieder greift. So muss die Standard-
+// Palette nie doppelt im Bundle gepflegt werden.
+
+[data-theme='theme-1'] {
+  --color-brand: #eea47f;
+  --color-brand-dark: #ed8e5f;
+  --base-font-family-sans-serif: 'Source Sans 3', 'Helvetica Neue', 'Helvetica',
+    sans-serif;
+  --base-font-family-serif: 'Merriweather', 'Times New Roman';
+  --base-font-family: var(--base-font-family-serif);
+  --headings-font-family: var(--base-font-family-sans-serif);
+  --hero-heading-font-family: var(--base-font-family-sans-serif);
+  --h1-font-weight: 700;
+  --hero-heading-font-weight: 700;
+  --button-font-family: var(--base-font-family-sans-serif);
+  --nav-main-font: var(--base-font-family-sans-serif);
+}
+
+[data-theme='theme-2'] {
+  --color-text: #001c35;
+  --color-brand: #00539c;
+  --color-brand-light: #0070d1;
+  --color-brand-dark: #003b6e;
+  --base-border-radius: 4px;
+  --base-font-family: 'Source Sans 3', 'Helvetica Neue', 'Helvetica', sans-serif;
+  --h1-font-weight: 400;
+  --h2-font-weight: 400;
+  --h3-font-weight: 400;
+  --hero-heading-font-weight: 400;
+  --article-dark-background: var(--color-text);
+  --nav-main-color-active: var(--color-brand-light);
+}
+
+[data-theme='theme-3'] {
+  --color-brand: #9c3267;
+  --color-brand-dark: color-mix(in srgb, var(--color-brand), 20% black);
+  --article-tint-background: color-mix(
+    in srgb,
+    var(--color-brand-dark),
+    89% white
+  );
+  --base-border-radius: 4px;
+  --base-font-family: '-apple-system', 'BlinkMacSystemFont', 'Segoe UI',
+    'Roboto', 'Oxygen', 'Ubuntu', 'Helvetica Neue', arial, sans-serif;
+  --headings-color: var(--color-brand);
+  --h1-font-weight: 700;
+}

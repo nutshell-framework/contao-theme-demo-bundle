@@ -1,0 +1,10 @@
+{% if stylesheet %}<link rel="stylesheet" href="{{ stylesheet }}">{% endif %}
+<script>
+    (function () {
+        try {
+            var t = localStorage.getItem('{{ storage_key }}');
+            if (t) { document.documentElement.setAttribute('data-theme', t); }
+            // kein gespeicherter Wert = Original -> :root des Themes greift
+        } catch (e) {}
+    })();
+</script>
