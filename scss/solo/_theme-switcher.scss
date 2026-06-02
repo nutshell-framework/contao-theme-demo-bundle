@@ -79,3 +79,22 @@ li.is-active .theme-picker {
     background-color: var(--color-brand-dark);
   }
 }
+
+// „Original"-Swatch (data-theme=""): erbt sonst die --color-*-Werte vom <html>
+// und würde damit die Farben des gerade aktiven Themes zeigen. Stattdessen die
+// vom head-Snippet eingefrorenen Default-Werte nutzen (--swatch-orig-*), die
+// VOR dem Anwenden eines gespeicherten Themes erfasst werden. So bleibt diese
+// Regel theme-unabhängig – kein theme-spezifischer Token-Name nötig.
+.theme-picker[data-theme=''] {
+  .theme-color--text {
+    background-color: var(--swatch-orig-text);
+  }
+
+  .theme-color--primary {
+    background-color: var(--swatch-orig-primary);
+  }
+
+  .theme-color--secondary {
+    background-color: var(--swatch-orig-secondary);
+  }
+}

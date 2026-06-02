@@ -27,6 +27,8 @@ class ThemePicker {
   }
 
   init() {
+    this.captureOriginalColors()
+
     const stored = this.getStoredPreference()
     if (stored) {
       this.activeTheme = stored
@@ -34,6 +36,36 @@ class ThemePicker {
 
     this.setActiveItem()
     this.bindEvents()
+  }
+
+  // Friert die echten Default-Farben des Themes (ohne data-theme) als
+  // --swatch-orig-* ein, damit der „Original"-Swatch sie unabhängig vom gerade
+  // aktiven Theme anzeigen kann. Nutzt nur den generischen Variablen-Vertrag
+  // (--color-text / --color-brand / --color-brand-dark) – theme-unabhängig.
+  captureOriginalColors() {
+    const root = document.documentElement
+    const prev = root.getAttribute('data-theme')
+    root.removeAttribute('data-theme')
+
+    // Probe-Element: löst die var()-Ketten zu konkreten rgb()-Werten auf.
+    const probe = document.createElement('span')
+    probe.style.cssText =
+      'position:absolute;visibility:hidden;pointer-events:none;' +
+      'color:var(--color-text);' +
+      'background-color:var(--color-brand);' +
+      'border-color:var(--color-brand-dark)'
+    document.body.appendChild(probe)
+
+    const cs = getComputedStyle(probe)
+    root.style.setProperty('--swatch-orig-text', cs.color)
+    root.style.setProperty('--swatch-orig-primary', cs.backgroundColor)
+    root.style.setProperty('--swatch-orig-secondary', cs.borderColor)
+
+    document.body.removeChild(probe)
+
+    if (prev) {
+      root.setAttribute('data-theme', prev)
+    }
   }
 
   bindEvents() {
